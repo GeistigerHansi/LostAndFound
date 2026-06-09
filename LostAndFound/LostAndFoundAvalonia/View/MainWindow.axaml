@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LostAndFound.Avalonia.ViewModel"
+        xmlns:model="using:LostAndFound.Avalonia.Model"
+        xmlns:views="using:LostAndFound.Avalonia.View"
+        x:Class="LostAndFound.Avalonia.View.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Lost &amp; Found – Verwaltung"
+        Height="620" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.status-unclaimed">
+            <Setter Property="Foreground" Value="#E53E3E"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.status-claimed">
+            <Setter Property="Foreground" Value="#38A169"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.status-archived">
+            <Setter Property="Foreground" Value="#718096"/>
+        </Style>
+        <Style Selector="Button.toolbar-btn">
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+
+        <Border DockPanel.Dock="Top" Background="#2D3748" Height="50" Padding="4,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="2">
+                <Button Classes="toolbar-btn" Background="#48BB78" Command="{Binding AddItemCommand}">
+                    ➕ Neuer Gegenstand
+                </Button>
+                <Button Classes="toolbar-btn" Background="#4299E1" Command="{Binding EditItemCommand}">
+                    ✏️ Bearbeiten
+                </Button>
+                <Button Classes="toolbar-btn" Background="#E53E3E" Command="{Binding DeleteItemCommand}">
+                    🗑️ Löschen
+                </Button>
+                <Separator Margin="8,8" Background="#4A5568" Width="1"/>
+                <Button Classes="toolbar-btn" Background="#ED8936" Command="{Binding ShowClaimsCommand}">
+                    📋 Ansprüche verwalten
+                </Button>
+                <Separator Margin="8,8" Background="#4A5568" Width="1"/>
+                <TextBox Text="{Binding SearchText}"
+                         Width="200" Margin="5,0" Padding="6,4"
+                         VerticalContentAlignment="Center"
+                         Watermark="Suchen..."/>
+                <Button Classes="toolbar-btn" Background="#805AD5" Command="{Binding SearchCommand}">
+                    🔍 Suchen
+                </Button>
+                <Button Classes="toolbar-btn" Background="#718096" FontWeight="Normal"
+                        Command="{Binding LoadItemsCommand}">
+                    🔄 Aktualisieren
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="#EDF2F7" Height="28" Padding="10,0">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#4A5568"
+                       FontSize="12" VerticalAlignment="Center"/>
+        </Border>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Gefundene Gegenstände"
+                       FontSize="20" FontWeight="Bold" Foreground="#2D3748" Margin="0,0,0,10"/>
+
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedItem}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      AlternatingRowBackground="#F7FAFC"
+                      RowBackground="White"
+                      BorderBrush="#CBD5E0"
+                      BorderThickness="1">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID"        Binding="{Binding Id}"        Width="50"/>
+                    <DataGridTextColumn Header="Titel"     Binding="{Binding Title}"      Width="*"/>
+                    <DataGridTextColumn Header="Ort"       Binding="{Binding Location}"   Width="160"/>
+                    <DataGridTextColumn Header="Kategorie" Binding="{Binding Category}"   Width="110"/>
+                    <DataGridTemplateColumn Header="Status" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="model:ItemDto">
+                                <TextBlock Text="{Binding Status}"
+                                           VerticalAlignment="Center"
+                                           Classes.status-unclaimed="{Binding Status, Converter={x:Static views:StringEqualsConverter.Instance}, ConverterParameter=Unclaimed}"
+                                           Classes.status-claimed="{Binding Status, Converter={x:Static views:StringEqualsConverter.Instance}, ConverterParameter=Claimed}"
+                                           Classes.status-archived="{Binding Status, Converter={x:Static views:StringEqualsConverter.Instance}, ConverterParameter=Archived}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Funddatum"
+                                        Binding="{Binding FoundDate, StringFormat=\{0:dd.MM.yyyy\}}"
+                                        Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</Window>

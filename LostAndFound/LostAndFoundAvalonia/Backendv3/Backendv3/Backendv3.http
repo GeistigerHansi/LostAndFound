@@ -1,0 +1,6 @@
+@Backendv3_HostAddress = http://localhost:5290
+
+GET {{Backendv3_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

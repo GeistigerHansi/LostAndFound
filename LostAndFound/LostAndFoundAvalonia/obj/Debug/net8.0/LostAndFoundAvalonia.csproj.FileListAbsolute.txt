@@ -1,0 +1,7 @@
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\LostAndFoundAvalonia.csproj.AssemblyReference.cache
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\Avalonia\Resources.Inputs.cache
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\Avalonia\resources
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\LostAndFoundAvalonia.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\LostAndFoundAvalonia.AssemblyInfoInputs.cache
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\LostAndFoundAvalonia.AssemblyInfo.cs
+C:\Users\Schule Felix\Downloads\LostAndFound_Avalonia\LostAndFoundAvalonia\obj\Debug\net8.0\LostAndFoundAvalonia.csproj.CoreCompileInputs.cache

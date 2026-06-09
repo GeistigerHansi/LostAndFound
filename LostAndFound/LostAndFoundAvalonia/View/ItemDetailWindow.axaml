@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LostAndFound.Avalonia.ViewModel"
+        x:Class="LostAndFound.Avalonia.View.ItemDetailWindow"
+        x:DataType="vm:ItemDetailViewModel"
+        Title="{Binding WindowTitle}"
+        Height="460" Width="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Titel -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Titel *"
+                   VerticalAlignment="Center" Margin="0,8"/>
+        <TextBox   Grid.Row="0" Grid.Column="1"
+                   Text="{Binding Title}"
+                   Padding="6,4" Margin="0,8"/>
+
+        <!-- Beschreibung -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Beschreibung"
+                   VerticalAlignment="Top" Margin="0,8"/>
+        <TextBox   Grid.Row="1" Grid.Column="1"
+                   Text="{Binding Description}"
+                   Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                   Padding="6,4" Margin="0,8"/>
+
+        <!-- Ort -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Fundort *"
+                   VerticalAlignment="Center" Margin="0,8"/>
+        <TextBox   Grid.Row="2" Grid.Column="1"
+                   Text="{Binding Location}"
+                   Padding="6,4" Margin="0,8"/>
+
+        <!-- Kategorie -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Kategorie"
+                   VerticalAlignment="Center" Margin="0,8"/>
+        <ComboBox  Grid.Row="3" Grid.Column="1"
+                   ItemsSource="{Binding Categories}"
+                   SelectedItem="{Binding Category}"
+                   Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"/>
+
+        <!-- Status (nur im Edit-Modus) -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Status"
+                   VerticalAlignment="Center" Margin="0,8"
+                   IsVisible="{Binding IsEditMode}"/>
+        <ComboBox  Grid.Row="4" Grid.Column="1"
+                   ItemsSource="{Binding Statuses}"
+                   SelectedItem="{Binding Status}"
+                   Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"
+                   IsVisible="{Binding IsEditMode}"/>
+
+        <!-- Funddatum -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Funddatum"
+                   VerticalAlignment="Center" Margin="0,8"/>
+        <DatePicker Grid.Row="5" Grid.Column="1"
+                    SelectedDate="{Binding FoundDateOffset}"
+                    Margin="0,8" HorizontalAlignment="Stretch"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="7" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0" Spacing="10">
+            <Button Command="{Binding CancelCommand}"
+                    Content="Abbrechen" Width="100" Padding="10,6"
+                    Background="#EDF2F7"/>
+            <Button Command="{Binding SaveCommand}"
+                    Content="💾 Speichern" Width="120" Padding="10,6"
+                    Background="#4299E1" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>
