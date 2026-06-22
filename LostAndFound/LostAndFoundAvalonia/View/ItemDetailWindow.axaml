@@ -1,85 +1,181 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:LostAndFound.Avalonia.ViewModel"
+        xmlns:model="using:LostAndFound.Avalonia.Model"
         x:Class="LostAndFound.Avalonia.View.ItemDetailWindow"
         x:DataType="vm:ItemDetailViewModel"
         Title="{Binding WindowTitle}"
-        Height="460" Width="480"
+        Height="620" Width="520"
         WindowStartupLocation="CenterOwner"
         CanResize="False">
 
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="120"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+    <Window.Styles>
+        <Style Selector="Button.tag-btn">
+            <Setter Property="Padding" Value="6,3"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Styles>
 
-        <!-- Titel -->
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Titel *"
-                   VerticalAlignment="Center" Margin="0,8"/>
-        <TextBox   Grid.Row="0" Grid.Column="1"
-                   Text="{Binding Title}"
-                   Padding="6,4" Margin="0,8"/>
+    <ScrollViewer>
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <!-- Beschreibung -->
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Beschreibung"
-                   VerticalAlignment="Top" Margin="0,8"/>
-        <TextBox   Grid.Row="1" Grid.Column="1"
-                   Text="{Binding Description}"
-                   Height="70" AcceptsReturn="True" TextWrapping="Wrap"
-                   Padding="6,4" Margin="0,8"/>
+            <!-- Titel -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Titel *"
+                       VerticalAlignment="Center" Margin="0,8"/>
+            <TextBox   Grid.Row="0" Grid.Column="1"
+                       Text="{Binding Title}"
+                       Padding="6,4" Margin="0,8"/>
 
-        <!-- Ort -->
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Fundort *"
-                   VerticalAlignment="Center" Margin="0,8"/>
-        <TextBox   Grid.Row="2" Grid.Column="1"
-                   Text="{Binding Location}"
-                   Padding="6,4" Margin="0,8"/>
+            <!-- Beschreibung -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Beschreibung"
+                       VerticalAlignment="Top" Margin="0,8"/>
+            <TextBox   Grid.Row="1" Grid.Column="1"
+                       Text="{Binding Description}"
+                       Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                       Padding="6,4" Margin="0,8"/>
 
-        <!-- Kategorie -->
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Kategorie"
-                   VerticalAlignment="Center" Margin="0,8"/>
-        <ComboBox  Grid.Row="3" Grid.Column="1"
-                   ItemsSource="{Binding Categories}"
-                   SelectedItem="{Binding Category}"
-                   Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"/>
+            <!-- Ort -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Fundort *"
+                       VerticalAlignment="Center" Margin="0,8"/>
+            <TextBox   Grid.Row="2" Grid.Column="1"
+                       Text="{Binding Location}"
+                       Padding="6,4" Margin="0,8"/>
 
-        <!-- Status (nur im Edit-Modus) -->
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="Status"
-                   VerticalAlignment="Center" Margin="0,8"
-                   IsVisible="{Binding IsEditMode}"/>
-        <ComboBox  Grid.Row="4" Grid.Column="1"
-                   ItemsSource="{Binding Statuses}"
-                   SelectedItem="{Binding Status}"
-                   Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"
-                   IsVisible="{Binding IsEditMode}"/>
+            <!-- Kategorie -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Kategorie"
+                       VerticalAlignment="Center" Margin="0,8"/>
+            <ComboBox  Grid.Row="3" Grid.Column="1"
+                       ItemsSource="{Binding Categories}"
+                       SelectedItem="{Binding Category}"
+                       Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"/>
 
-        <!-- Funddatum -->
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="Funddatum"
-                   VerticalAlignment="Center" Margin="0,8"/>
-        <DatePicker Grid.Row="5" Grid.Column="1"
-                    SelectedDate="{Binding FoundDateOffset}"
-                    Margin="0,8" HorizontalAlignment="Stretch"/>
+            <!-- Status (nur im Edit-Modus) -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Status"
+                       VerticalAlignment="Center" Margin="0,8"
+                       IsVisible="{Binding IsEditMode}"/>
+            <ComboBox  Grid.Row="4" Grid.Column="1"
+                       ItemsSource="{Binding Statuses}"
+                       SelectedItem="{Binding Status}"
+                       Padding="6,4" Margin="0,8" HorizontalAlignment="Stretch"
+                       IsVisible="{Binding IsEditMode}"/>
 
-        <!-- Buttons -->
-        <StackPanel Grid.Row="7" Grid.ColumnSpan="2"
-                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0" Spacing="10">
-            <Button Command="{Binding CancelCommand}"
-                    Content="Abbrechen" Width="100" Padding="10,6"
-                    Background="#EDF2F7"/>
-            <Button Command="{Binding SaveCommand}"
-                    Content="💾 Speichern" Width="120" Padding="10,6"
-                    Background="#4299E1" Foreground="White" FontWeight="Bold"/>
-        </StackPanel>
-    </Grid>
+            <!-- Funddatum -->
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Funddatum"
+                       VerticalAlignment="Center" Margin="0,8"/>
+            <DatePicker Grid.Row="5" Grid.Column="1"
+                        SelectedDate="{Binding FoundDateOffset}"
+                        Margin="0,8" HorizontalAlignment="Stretch"/>
+
+            <!-- Tags (n:m) -->
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Tags"
+                       VerticalAlignment="Top" Margin="0,12"/>
+            <Border Grid.Row="6" Grid.Column="1"
+                    BorderBrush="#CBD5E0" BorderThickness="1" CornerRadius="4"
+                    Margin="0,8" Padding="8">
+                <StackPanel Spacing="8">
+
+                    <!-- Zugewiesene Tags -->
+                    <TextBlock Text="Zugewiesene Tags:" FontSize="11" Foreground="#718096"/>
+                    <ItemsControl ItemsSource="{Binding ItemTags}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="model:TagDto">
+                                <Border Background="#EBF8FF" BorderBrush="#BEE3F8"
+                                        BorderThickness="1" CornerRadius="12"
+                                        Padding="8,3" Margin="2">
+                                    <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#2B6CB0"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Tag aus Liste hinzufügen -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding AvailableTags}"
+                                  SelectedItem="{Binding SelectedAvailableTag}"
+                                  PlaceholderText="Tag aus Liste wählen..."
+                                  HorizontalAlignment="Stretch" Padding="6,3">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="model:TagDto">
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1" Classes="tag-btn"
+                                Command="{Binding AddTagCommand}"
+                                Content="➕ Hinzufügen"
+                                Background="#48BB78" Foreground="White"
+                                Margin="4,0,0,0"/>
+                    </Grid>
+
+                    <!-- Neuen Tag erstellen und sofort hinzufügen -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding NewTagName}"
+                                 Watermark="Neuen Tag eingeben..."
+                                 Padding="6,3"/>
+                        <Button Grid.Column="1" Classes="tag-btn"
+                                Command="{Binding CreateAndAddTagCommand}"
+                                Content="✨ Neu"
+                                Background="#805AD5" Foreground="White"
+                                Margin="4,0,0,0"/>
+                    </Grid>
+
+                    <!-- Zugewiesenen Tag entfernen -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding ItemTags}"
+                                  SelectedItem="{Binding SelectedItemTag}"
+                                  PlaceholderText="Tag zum Entfernen wählen..."
+                                  HorizontalAlignment="Stretch" Padding="6,3">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="model:TagDto">
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1" Classes="tag-btn"
+                                Command="{Binding RemoveTagCommand}"
+                                Content="🗑️ Entfernen"
+                                Background="#E53E3E" Foreground="White"
+                                Margin="4,0,0,0"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding TagStatusMessage}"
+                               FontSize="11" Foreground="#718096"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="7" Grid.ColumnSpan="2"
+                        Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0" Spacing="10">
+                <Button Command="{Binding CancelCommand}"
+                        Content="Abbrechen" Width="100" Padding="10,6"
+                        Background="#EDF2F7"/>
+                <Button Command="{Binding SaveCommand}"
+                        Content="💾 Speichern" Width="120" Padding="10,6"
+                        Background="#4299E1" Foreground="White" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </Window>

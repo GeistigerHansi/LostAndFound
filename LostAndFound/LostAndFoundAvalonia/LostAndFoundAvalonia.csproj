@@ -19,4 +19,12 @@
     <PackageReference Include="Avalonia.Diagnostics" Version="11.2.3" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
 
+  <!-- Backendv3 ist ein eigenständiges Projekt – nicht mitcompilieren -->
+  <ItemGroup>
+    <Compile Remove="Backendv3\**"/>
+    <Content Remove="Backendv3\**"/>
+    <EmbeddedResource Remove="Backendv3\**"/>
+    <None Remove="Backendv3\**"/>
+  </ItemGroup>
+
 </Project>

@@ -85,7 +85,6 @@
                       SelectionMode="Single"
                       GridLinesVisibility="Horizontal"
                       HeadersVisibility="Column"
-                      AlternatingRowBackground="#F7FAFC"
                       RowBackground="White"
                       BorderBrush="#CBD5E0"
                       BorderThickness="1">
@@ -109,6 +108,28 @@
                     <DataGridTextColumn Header="Funddatum"
                                         Binding="{Binding FoundDate, StringFormat=\{0:dd.MM.yyyy\}}"
                                         Width="110"/>
+                    <DataGridTemplateColumn Header="Tags" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="model:ItemDto">
+                                <ItemsControl ItemsSource="{Binding Tags}" VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="model:TagDto">
+                                            <Border Background="#EBF8FF" BorderBrush="#BEE3F8"
+                                                    BorderThickness="1" CornerRadius="8"
+                                                    Padding="5,1" Margin="2,1">
+                                                <TextBlock Text="{Binding Name}" FontSize="10" Foreground="#2B6CB0"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
