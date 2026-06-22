@@ -27,7 +27,8 @@ namespace Server.Controllers
             Location    = item.Location,
             FoundDate   = item.FoundDate,
             Category    = item.Category,
-            Status      = item.Status
+            Status      = item.Status,
+            Tags        = item.Tags.Select(t => new TagDto { Id = t.Id, Name = t.Name }).ToList()
         };
 
         private static Item ToEntity(CreateItemDto dto) => new Item
@@ -47,14 +48,15 @@ namespace Server.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ItemDto>>> Get([FromQuery] string? search)
         {
-            var query = _context.Items.AsQueryable();
+            var query = _context.Items.Include(i => i.Tags).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
             {
                 query = query.Where(i =>
                     i.Title.Contains(search) ||
                     i.Location.Contains(search) ||
-                    i.Category.Contains(search));
+                    i.Category.Contains(search) ||
+                    i.Tags.Any(t => t.Name.Contains(search)));
             }
 
             var items = await query.ToListAsync();
@@ -65,7 +67,7 @@ namespace Server.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<ItemDto>> Get(int id)
         {
-            var item = await _context.Items.FindAsync(id);
+            var item = await _context.Items.Include(i => i.Tags).FirstOrDefaultAsync(i => i.Id == id);
             if (item == null) return NotFound();
             return Ok(ToDto(item));
         }
@@ -111,11 +113,72 @@ namespace Server.Controllers
             var item = await _context.Items.FindAsync(id);
             if (item == null) return NotFound();
 
-            // Zugehörige Claims mitlöschen (Cascade via EF)
             var claims = _context.Claims.Where(c => c.ItemId == id);
             _context.Claims.RemoveRange(claims);
 
             _context.Items.Remove(item);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        // ── Tag-Zuordnung (n:m) ───────────────────────────────────────────
+
+        // GET /api/Items/5/Tags
+        [HttpGet("{id}/Tags")]
+        public async Task<ActionResult<IEnumerable<TagDto>>> GetTags(int id)
+        {
+            var item = await _context.Items.Include(i => i.Tags).FirstOrDefaultAsync(i => i.Id == id);
+            if (item == null) return NotFound();
+            return Ok(item.Tags.Select(t => new TagDto { Id = t.Id, Name = t.Name }));
+        }
+
+        // PUT /api/Items/5/Tags  – setzt die Tag-Liste komplett neu
+        [HttpPut("{id}/Tags")]
+        public async Task<IActionResult> SetTags(int id, [FromBody] List<int> tagIds)
+        {
+            var item = await _context.Items.Include(i => i.Tags).FirstOrDefaultAsync(i => i.Id == id);
+            if (item == null) return NotFound();
+
+            var tags = await _context.Tags.Where(t => tagIds.Contains(t.Id)).ToListAsync();
+
+            item.Tags.Clear();
+            foreach (var tag in tags)
+                item.Tags.Add(tag);
+
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        // POST /api/Items/5/Tags/3  – fügt einen Tag hinzu
+        [HttpPost("{id}/Tags/{tagId}")]
+        public async Task<IActionResult> AddTag(int id, int tagId)
+        {
+            var item = await _context.Items.Include(i => i.Tags).FirstOrDefaultAsync(i => i.Id == id);
+            if (item == null) return NotFound(new { error = $"Item {id} nicht gefunden." });
+
+            var tag = await _context.Tags.FindAsync(tagId);
+            if (tag == null) return NotFound(new { error = $"Tag {tagId} nicht gefunden." });
+
+            if (!item.Tags.Any(t => t.Id == tagId))
+            {
+                item.Tags.Add(tag);
+                await _context.SaveChangesAsync();
+            }
+
+            return NoContent();
+        }
+
+        // DELETE /api/Items/5/Tags/3  – entfernt einen Tag
+        [HttpDelete("{id}/Tags/{tagId}")]
+        public async Task<IActionResult> RemoveTag(int id, int tagId)
+        {
+            var item = await _context.Items.Include(i => i.Tags).FirstOrDefaultAsync(i => i.Id == id);
+            if (item == null) return NotFound();
+
+            var tag = item.Tags.FirstOrDefault(t => t.Id == tagId);
+            if (tag == null) return NotFound(new { error = $"Tag {tagId} ist diesem Item nicht zugeordnet." });
+
+            item.Tags.Remove(tag);
             await _context.SaveChangesAsync();
             return NoContent();
         }

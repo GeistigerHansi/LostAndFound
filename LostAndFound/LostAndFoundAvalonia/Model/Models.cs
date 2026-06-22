@@ -13,6 +13,7 @@ namespace LostAndFound.Avalonia.Model
         public string Category { get; set; } = string.Empty;
         public string Status { get; set; } = "Unclaimed";
         public List<Claim> Claims { get; set; } = new();
+        public List<TagDto> Tags { get; set; } = new();
     }
 
     public class ItemDto
@@ -24,6 +25,7 @@ namespace LostAndFound.Avalonia.Model
         public DateTime FoundDate { get; set; }
         public string Category { get; set; } = string.Empty;
         public string Status { get; set; } = "Unclaimed";
+        public List<TagDto> Tags { get; set; } = new();
     }
 
     public class CreateItemDto
@@ -65,5 +67,16 @@ namespace LostAndFound.Avalonia.Model
         public string ClaimantContact { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public bool IsApproved { get; set; } = false;
+    }
+
+    public class TagDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+    }
+
+    public class CreateTagDto
+    {
+        public string Name { get; set; } = string.Empty;
     }
 }

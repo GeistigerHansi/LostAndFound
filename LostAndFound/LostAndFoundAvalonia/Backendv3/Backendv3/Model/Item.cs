@@ -28,7 +28,9 @@ namespace LostAndFound.WPF.Model
         [StringLength(20)]
         public string Status { get; set; } = "Unclaimed";
 
-        // Navigation property – wird nicht über die API nach außen gegeben
         public List<Claim> Claims { get; set; } = new();
+
+        // n:m Navigation property
+        public List<Tag> Tags { get; set; } = new();
     }
 }

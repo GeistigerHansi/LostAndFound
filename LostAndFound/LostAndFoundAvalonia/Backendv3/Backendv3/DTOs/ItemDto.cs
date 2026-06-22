@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Server.DTOs
@@ -29,6 +30,8 @@ namespace Server.DTOs
         [Required]
         [StringLength(20)]
         public string Status { get; set; } = "Unclaimed";
+
+        public List<TagDto> Tags { get; set; } = new();
     }
 
     /// <summary>

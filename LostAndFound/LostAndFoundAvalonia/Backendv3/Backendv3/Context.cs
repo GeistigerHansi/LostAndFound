@@ -9,6 +9,7 @@ namespace Server.EF_Core
 
         public DbSet<Item> Items { get; set; } = null!;
         public DbSet<Claim> Claims { get; set; } = null!;
+        public DbSet<Tag> Tags { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -19,7 +20,14 @@ namespace Server.EF_Core
                 .HasForeignKey(c => c.ItemId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // String-Suche in SQLite: LIKE ist case-insensitiv per Default ✓
+            // Item ↔ Tag (n:m) über Zwischentabelle "ItemTag"
+            modelBuilder.Entity<Item>()
+                .HasMany(i => i.Tags)
+                .WithMany(t => t.Items)
+                .UsingEntity("ItemTag",
+                    l => l.HasOne(typeof(Tag)).WithMany().HasForeignKey("TagId").HasPrincipalKey(nameof(Tag.Id)),
+                    r => r.HasOne(typeof(Item)).WithMany().HasForeignKey("ItemId").HasPrincipalKey(nameof(Item.Id)));
+
             base.OnModelCreating(modelBuilder);
         }
     }
